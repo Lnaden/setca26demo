@@ -1,4 +1,5 @@
 import numpy as np
+from .atom_data import atomic_weights
 
 """
 This module is for functions that perform measurements.
@@ -39,3 +40,23 @@ def calculate_angle(rA, rB, rC, degrees=False):
         return np.degrees(theta)
     else:
         return theta
+    
+def calculate_molecular_mass(symbols):
+    """Calculate the mass of a molecule.
+    
+    Parameters
+    ----------
+    symbols : list
+        A list of elements.
+    
+    Returns
+    -------
+    mass : float
+        The mass of the molecule
+    """
+
+    mass = 0
+    for atom in symbols:
+        mass += atomic_weights[atom]
+    
+    return mass
